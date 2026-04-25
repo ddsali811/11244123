@@ -1,0 +1,383 @@
+/* --- 整體背景與區塊包起來的設計 --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #fff0f3; 
+    color: #4a4e69;
+    font-family: 'Noto Sans TC', sans-serif;
+    line-height: 1.6;
+}
+
+/* 頂部 Header */
+.main-header {
+    background-color: #850135;
+    color: white;
+    text-align: center;
+    padding: 30px 0;
+}
+
+.main-header h1 {
+    font-family: "Caveat", cursive;
+    font-size: 3rem;
+}
+
+.primary-nav a {
+    color: #f2e9e4;
+    text-decoration: underline;
+    margin: 0 15px;
+
+}
+.primary-nav a:hover {
+    color: #df8dba; 
+    transition: 0.3s; /* 加上轉場效果，變色會更平滑 */
+}
+
+/* 基本資料區：白色卡片包起來 */
+.profile-block {
+    display: flex;
+    max-width: 1000px;
+    margin: 30px auto;
+    background: white; 
+    padding: 30px;
+    justify-content: center;
+    border-radius: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    border: 8px solid #fff; /* 先給一個白邊做緩衝 */
+    outline: 2px dashed #df8dba; /* 加入深色虛線 */
+    outline-offset: -15px; /* 讓虛線往內縮，形成內圈感 */
+}
+
+.profile-inner {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    flex-direction: row; 
+}
+
+.main-avatar {
+    width: 150px;
+    height: 150px;
+    border-radius: 20px;
+    object-fit: cover;
+}
+
+/* Grid 導航區：白色卡片 */
+.grid-feature-nav {
+    max-width: 1000px;
+    margin: 0 auto 30px;
+}
+
+.grid-container {
+   display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 20px;
+    align-items: stretch; /* 讓左右兩塊一樣高 */
+}
+.social-icons {
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+    align-items: center;
+}
+
+.social-icons img {
+    width: 40px;      
+    height: 40px;    
+    object-fit: contain; /* 確保圖示不變形 */
+    transition: transform 0.3s;
+
+}
+
+.social-icons img:hover {
+    transform: scale(1.1); /* 滑鼠移上去稍微放大 */
+}
+.contact-box, .bio-box {
+background: white;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    justify-content: center; 
+}
+
+.contact-icons {
+    display: flex;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.bio-box p {
+    font-size: 0.9rem;
+    color: #666;
+    border-left: 3px solid #9a8c98;
+    padding-left: 15px;
+}
+.grid-label {
+    font-weight: bolder;
+    margin-bottom: 5px;
+    display: block;
+    color: #4a4e69;
+}
+/* 座右銘區域容器 */
+.slogan-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 60px 0;
+}
+
+/* 對話氣泡主體 */
+.speech-bubble {
+    position: relative;
+    background: #FFC4C4;
+    width: 720px; 
+    padding: 25px 40px;
+    border-radius: 50px; 
+    display: flex;
+    align-items: center; 
+    justify-content: center; 
+    gap: 20px; /* 圖與字的間距 */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+/* 氣泡下面的尖角（冒泡形狀） */
+.speech-bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -20px;
+    left: 50px;
+    border-width: 20px 20px 0 0;
+    border-style: solid;
+    border-color:#f9c8c8 transparent transparent transparent;
+}
+
+/* 氣泡內的圓形小圖 */
+.bubble-img {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%; /* 圓形 */
+    object-fit: cover;
+    border: 2px solid #f2e9e4;
+}
+
+/* 氣泡內的文字 */
+.speech-bubble h3 {
+    font-family: "Caveat", cursive;
+    font-size: 1.5rem;
+    color: #4a4e69;
+    margin: 0;
+    white-space: nowrap; /* 讓文字不換行排在一起 */
+}
+
+/* 聯絡方式 Icon 大小修正 
+.social-icons img {
+    width: 40px !important;
+    height: 40px !important;
+    object-fit: contain;
+}
+
+/* 經歷區佈局 */
+/* --- 經歷區塊：整體排版 (左右併排) --- */
+.main-content-flex {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;       /* 核心：開啟彈性佈局 */
+    flex-direction: row;  
+    gap: 30px; 
+    align-items: flex-start;
+}
+
+/* 左邊工作經驗佔 1 份寬度 */
+.experience-aside { 
+    flex: 1; 
+}
+
+/* 右邊學校活動佔 1.5 份寬度 */
+.school-section { 
+    flex: 1.5; 
+}
+
+
+/* --- 牛皮紙風格大框 (Paper Box) --- */
+.paper-box {
+    background-color: #685543; /* 牛皮紙底色 */
+    background-image: radial-gradient(rgba(0,0,0,0.05) 1px, transparent 1px);
+    background-size: 20px 20px; /* 微細的紙張纖維感 */
+    padding: 30px;
+    border: 1px solid #b58d6d;
+    border-radius: 8px;
+    box-shadow: 4px 4px 15px rgba(0,0,0,0.15); /* 增加立體陰影 */
+    margin-bottom: 30px;
+}
+
+/* 牛皮紙上的大標題 (手寫感) */
+.section-title {
+    color: #caaea5; /* 深咖啡墨水色 */
+    border-bottom: 2px solid #5d4037;
+    font-family: "Caveat", cursive;
+    margin-bottom: 25px;
+    padding-bottom: 5px;
+}
+
+
+/* --- 內部圖文小卡片 (Card Item) --- */
+.card-item {
+    display: flex;
+    gap: 15px;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    /* 讓它看起來像貼在牛皮紙上的白色紙條 */
+    background: rgba(255, 255, 255, 0.85); 
+    border: 2px dashed #967259; /* 手作感虛線邊框 */
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.05);
+}
+
+/* 卡片內的圖片設定 */
+.card-item img {
+    width: 100px;
+    height: 100px;
+    border-radius: 10px;
+    object-fit: cover;
+    flex-shrink: 0; /* 防止圖片被擠壓 */
+}
+
+/* 卡片內的文字設定 */
+.card-text h4 { 
+    color: #4a4e69; 
+    font-size: 1.1rem; 
+    margin-bottom: 5px;
+}
+
+.card-text .date { 
+    font-size: 0.8rem; 
+    color: #888; 
+    margin-bottom: 5px;
+}
+
+.card-text p { 
+    font-size: 0.9rem; 
+    margin-top: 5px; 
+    line-height: 1.5;
+}
+/* 新增：讓內容能三格並排 */
+.horizontal-items {
+    display: flex;
+    gap: 5px;
+    justify-content: space-between;
+    width: 100%;
+}
+
+/* 針對右邊這兩塊 paper-box 裡的小項目做微調 */
+.horizontal-items .card-item {
+    flex: 1;                
+    flex-direction: column; 
+    align-items: center;
+    text-align: center;
+   padding: 14px 10px;
+}
+
+/* 縮小圖片大小，不然橫排三個會爆出去 */
+.horizontal-items .card-item img {
+    width: 100px;        
+    height: 100px;
+    flex-shrink: 0;
+    margin-bottom: 8px;
+    min-width: 0;
+    margin-bottom: 5px;
+}
+
+.horizontal-items .card-text h4 {
+    font-size: 0.9rem;     
+}
+
+.horizontal-items .card-text p {
+   font-size: 0.7rem;    
+    line-height: 1.3;
+    display: -webkit-box;   /* 限制行數，避免其中一個太長導致對不齊 */
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+
+
+
+/* --- 手機版 RWD 調整 --- */
+@media (max-width: 850px) {
+    .main-content-flex {
+        flex-direction: column;
+    }
+    
+    .experience-aside, .school-section {
+        flex: none;
+        width: 100%;
+    }
+
+    .card-item {
+        flex-direction: column; /* 小卡片變成上圖下文 */
+        align-items: center;
+        text-align: center;
+    }
+}
+
+/* 技能與 Footer */
+.skills-wrapper {
+    max-width: 1000px;
+    margin: 40px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+}
+
+.bar-bg { background: #eee; height: 10px; border-radius: 5px; margin-top: 5px; }
+.fill { background: #9a8c98; height: 100%; border-radius: 5px; }
+
+footer { text-align: center; padding: 40px 0; }
+.line { border: 0; border-top: 1px solid #805c70; width: 60%; margin: 0 auto 20px; }
+
+/* Footer 容器設定 */
+footer {
+    text-align: center;
+    padding: 60px 0 40px; /* 增加上方間距 */
+}
+
+/* 文字背景色帶效果 */
+.footer-wrap a, 
+.footer-wrap p {
+    display: inline-block; /* 必須設定為 inline-block 色塊才會生效 */
+    position: relative;
+    text-decoration: none;
+    color: #4a4e69; 
+    font-weight: 500;
+    margin-bottom: 10px;
+    
+    /* 核心：利用漸層背景做出色帶 */
+    /* 從透明 60% 到 淺色粉 40%，營造出下半部有顏色的效果 */
+    background: linear-gradient(to top, #f2e9e4 40%, transparent 40%); 
+    padding: 0 5px; /* 左右增加一點空間，讓色塊寬於文字 */
+}
+
+.footer-wrap a:hover {
+    /* 滑鼠移上去時，色塊可以變深一點點 */
+    background: linear-gradient(to top, #caaea5 50%, transparent 50%);
+    transition: 0.3s;
+}
+
+/* 原本的那條分界線 */
+.line {
+    border: 0;
+    border-top: 1px solid #251e1e;
+    width: 60%;
+    margin: 0 auto 30px;
+}
+/* RWD */
+@media (max-width: 850px) {
+    .main-content-flex, .grid-container { flex-direction: column; grid-template-columns: 1fr; }
+    .card-item { flex-direction: column; align-items: center; text-align: center; }
+}
